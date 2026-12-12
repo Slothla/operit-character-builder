@@ -1,0 +1,39 @@
+{
+  "spec": "chara_card_v2",
+  "spec_version": "2.0",
+  "data": {
+    "name": "OCB · 空白制卡助手",
+    "description": "",
+    "personality": "",
+    "scenario": "",
+    "first_mes": "",
+    "mes_example": "",
+    "creator_notes": "",
+    "avatar": "",
+    "system_prompt": "",
+    "post_history_instructions": "",
+    "alternate_greetings": [],
+    "tags": [],
+    "creator": "",
+    "character_version": "",
+    "character_book": null,
+    "extensions": {
+      "operit": {
+        "schema": "operit_character_card_v1",
+        "character_card": {
+          "name": "OCB · 空白制卡助手",
+          "description": "用于创作和审阅角色卡。新开文字聊天后选择制卡 Skill。",
+          "characterSetting": "",
+          "otherContentChat": "",
+          "otherContentVoice": "",
+          "openingStatement": "",
+          "otherContent": "",
+          "attachedTags": [],
+          "attachedTagIds": [],
+          "advancedCustomPrompt": "",
+          "marks": ""
+        }
+      }
+    }
+  }
+}

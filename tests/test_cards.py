@@ -13,6 +13,25 @@ from scripts.build_card import build, unique
 
 
 class CardTests(unittest.TestCase):
+    def test_blank_writing_assistant(self):
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("空白助手", skill.split("---")[1])
+        self.assertIn("清空预填", skill)
+        path = ROOT / "examples/OCB-blank-assistant.json"
+        card = json.loads(path.read_bytes(), object_pairs_hook=unique)
+        data = card["data"]
+        extension = data["extensions"]["operit"]
+        self.assertEqual(extension["schema"], "operit_character_card_v1")
+        payload = extension["character_card"]
+        self.assertTrue(payload["name"].strip())
+        self.assertEqual(data["name"], payload["name"])
+        for key in ["characterSetting", "otherContent", "otherContentChat", "otherContentVoice",
+                    "openingStatement", "advancedCustomPrompt", "attachedTags", "attachedTagIds"]:
+            self.assertFalse(payload[key])
+        for key in ["description", "personality", "scenario", "system_prompt", "first_mes",
+                    "mes_example", "post_history_instructions", "character_book", "tags"]:
+            self.assertFalse(data[key])
+
     def test_mobile_skill_is_self_contained(self):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         for needle in ["references/", "scripts/", "read_file", "create_file", "super_admin", "/sdcard/"]:
