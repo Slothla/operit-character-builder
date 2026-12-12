@@ -2,7 +2,9 @@
 
 在 [Operit](https://github.com/AAswordman/Operit) 里，用一句灵感做一张能随时聊天的陪伴卡，或者给同一个人换个故事，写一张剧情 RP 卡。
 
-[下载 Skill ZIP](https://github.com/Slothla/operit-character-builder/archive/refs/heads/main.zip) · [先试两张样卡](#先试两张样卡) · [反馈问题](https://github.com/Slothla/operit-character-builder/issues)
+[下载 v0.1.5 安装包](https://github.com/Slothla/operit-character-builder/archive/refs/tags/v0.1.5.zip) · [安装和更新](#安装和更新) · [先试两张样卡](#先试两张样卡) · [反馈问题](https://github.com/Slothla/operit-character-builder/issues)
+
+> **更新后仍然一句话出卡？** 在 Skill 详情里展开 `SKILL.md`，找“新卡先聊，出卡前对一遍”。找不到时，请先备份自改文件，再按下方步骤换成固定版本。无需重装 Operit 或配置 Python。
 
 > 帮我做个认识十年的发小。她嘴上很损，真碰到事又特别靠谱。别安排重逢，也不用写开场白，我想随时能找她说两句。
 
@@ -10,14 +12,25 @@
 
 **0.1.5 · 出卡前先对一遍。** 默认一次聊一个影响人物选择的问题。方向清楚后，Skill 会用三五句话讲清楚哪些是你定的、哪些是它建议补的，再问“按这版出卡吗？”这时可以点头、改一处，或者挑个细节继续聊。想跳过讨论，随时说“直接给我一版”或 `#生成`。
 
-## 安装
+## 安装和更新
 
-在 Operit 的 Skill 管理页选择一种方式导入。
+**首次安装**　在 Operit 的 Skill 管理页选 GitHub 导入，复制下面的完整地址，保留末尾的版本号。
 
-- **GitHub 导入**　粘贴仓库地址 `https://github.com/Slothla/operit-character-builder`。
-- **ZIP 导入**　[下载当前版本](https://github.com/Slothla/operit-character-builder/archive/refs/heads/main.zip)，选中 ZIP 文件即可，无需解压。
+```text
+https://github.com/Slothla/operit-character-builder/tree/v0.1.5
+```
 
-回到聊天，选择 `operit-character-builder`，说说你想做的人物。普通制卡无需安装 Python。若提示同名 Skill 已存在，请先备份自己改过的文件，再从管理页处理旧版。
+也可以用浏览器[下载 v0.1.5 ZIP](https://github.com/Slothla/operit-character-builder/archive/refs/tags/v0.1.5.zip)，在 Operit 里选 **ZIP 导入**，无需解压。下载链接只用于浏览器，别把它粘贴到 GitHub 导入框。
+
+**从旧版更新**
+
+1. 先下载上面的 ZIP 作为备用。如果自己改过 Skill，请先备份整个 Skill 目录。
+2. Operit 一代遇到同名 Skill 会拒绝覆盖。在 Skill 管理页只移除旧的 `operit-character-builder`，再用上面的固定版本地址或本地 ZIP 导入。
+3. 打开 Skill 详情，展开 `SKILL.md`，确认有“新卡先聊，出卡前对一遍”这一节。新开对话，重新选择 `operit-character-builder`，试试上面的发小设定。预期先聊设定，等你确认再出卡。
+
+Operit 1.12.2 的 [GitHub 导入](https://github.com/AAswordman/Operit/blob/v1.12.2/app/src/main/java/com/ai/assistance/operit/data/skill/SkillRepository.kt#L94-L106) 会按仓库和分支或标签[复用 ZIP](https://github.com/AAswordman/Operit/blob/v1.12.2/app/src/main/java/com/ai/assistance/operit/util/SkillRepoZipPoolManager.kt#L77-L84)。只填仓库首页，可能重新装到缓存的旧版。固定版本不会自动跟随新版，以后更新时请回来复制新的版本地址。
+
+如果标题已正确但仍然跳过确认，请在[反馈问题](https://github.com/Slothla/operit-character-builder/issues)时附上 Operit 版本、模型名、导入方式和去掉私人信息的首轮对话。
 
 ## 先试两张样卡
 
