@@ -97,6 +97,26 @@ class CardTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             json.loads('{"mode":"story","mode":"companion"}', object_pairs_hook=unique)
 
+    def test_examples_share_a_person_but_not_a_story(self):
+        def example(suffix):
+            path = ROOT / "examples" / f"CenYao-{suffix}.json"
+            return json.loads(path.read_bytes(), object_pairs_hook=unique)["data"]
+
+        story, companion = example("rp"), example("companion")
+        self.assertEqual(story["description"], companion["description"])
+        self.assertIn("认识多年的朋友", companion["system_prompt"])
+        self.assertNotIn("认识多年的朋友", json.dumps(story, ensure_ascii=False))
+        self.assertNotIn("渡口", json.dumps(companion, ensure_ascii=False))
+
+        # The public teaser is not part of Operit's role prompt. The model
+        # needs the closure to understand why the broadcast is surprising.
+        native = story["extensions"]["operit"]["character_card"]
+        for text in (native["description"], story["scenario"],
+                     native["characterSetting"].split("[当前路线]\n", 1)[1]):
+            self.assertIn("停航十二年", text)
+        self.assertIn("头班船照常开", story["first_mes"])
+        self.assertIn("头班船照常开", native["openingStatement"])
+
     def test_examples_round_trip(self):
         for mode, suffix, marker in (("story", "rp", "【RP｜建议仅本局】"),
                                      ("companion", "companion", "【陪伴｜建议跨对话】")):
