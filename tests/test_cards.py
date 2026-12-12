@@ -13,6 +13,22 @@ from scripts.build_card import build, unique
 
 
 class CardTests(unittest.TestCase):
+    def test_mobile_skill_is_self_contained(self):
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        for needle in ["references/", "scripts/", "read_file", "create_file", "super_admin", "/sdcard/"]:
+            self.assertNotIn(needle, skill)
+        for needle in ["单文件制卡", "按这版出卡吗", "不提权", "内在体验", "主动争取", "亲密场景", "当前路线", "slothstate"]:
+            self.assertIn(needle, skill)
+
+    def test_inline_tavern_card_matches_converter(self):
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        template, = re.findall(r"```json\n(.+?)\n```", skill, re.S)
+        actual = json.loads(template, object_pairs_hook=unique)
+        draft = dict(mode="story", name="〈名字〉", intro="〈简介〉", stable="〈人物〉",
+                     common="〈共同规则〉", route="〈路线〉", greeting="〈开场〉",
+                     chat="〈文字〉", voice="〈语音〉")
+        self.assertEqual(actual, build(draft))
+
     def setUp(self):
         self.draft = dict(mode="companion", name="测试卡", stable="人物", common="规则",
                           intro="简介", route=None, chat="聊天", voice="语音")

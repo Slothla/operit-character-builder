@@ -2,35 +2,43 @@
 
 在 [Operit](https://github.com/AAswordman/Operit) 里，用一句灵感做一张能随时聊天的陪伴卡，或者给同一个人换个故事，写一张剧情 RP 卡。
 
-[下载 v0.1.5 安装包](https://github.com/Slothla/operit-character-builder/archive/refs/tags/v0.1.5.zip) · [安装和更新](#安装和更新) · [先试两张样卡](#先试两张样卡) · [反馈问题](https://github.com/Slothla/operit-character-builder/issues)
+[下载 v0.1.6 安装包](https://github.com/Slothla/operit-character-builder/archive/refs/tags/v0.1.6.zip) · [安装和更新](#安装和更新) · [先试两张样卡](#先试两张样卡) · [反馈问题](https://github.com/Slothla/operit-character-builder/issues)
 
-> **更新后仍然一句话出卡？** 在 Skill 详情里展开 `SKILL.md`，找“新卡先聊，出卡前对一遍”。找不到时，请先备份自改文件，再按下方步骤换成固定版本。无需重装 Operit 或配置 Python。
+> **0.1.6 单文件版**　讨论、写卡、审卡和直接给酒馆 JSON 都在聊天里完成。安装包只放一个 `SKILL.md`，不用另读教程、建目录或配 Python。旧版的参考资料和转换脚本留在源码仓库里。
 
 > 帮我做个认识十年的发小。她嘴上很损，真碰到事又特别靠谱。别安排重逢，也不用写开场白，我想随时能找她说两句。
 
 光是“嘴损又靠谱”，还不太好猜她下一句会说什么。比如你说“不用管我”，她会把晚饭挂在你家门把手上再走，还是回一句“行，有事喊我”，真的等你来找她？
 
-**0.1.5 · 出卡前先对一遍。** 默认一次聊一个影响人物选择的问题。方向清楚后，Skill 会用三五句话讲清楚哪些是你定的、哪些是它建议补的，再问“按这版出卡吗？”这时可以点头、改一处，或者挑个细节继续聊。想跳过讨论，随时说“直接给我一版”或 `#生成`。
+**出卡前先对一遍。** 默认一次聊一个影响人物选择的问题。方向清楚后，Skill 会用三五句话讲清楚哪些是你定的、哪些是它建议补的，再问“按这版出卡吗？”这时可以点头、改一处，或者挑个细节继续聊。想跳过讨论，随时说“直接给我一版”或 `#生成`。
 
 ## 安装和更新
 
 **首次安装**　在 Operit 的 Skill 管理页选 GitHub 导入，复制下面的完整地址，保留末尾的版本号。
 
 ```text
-https://github.com/Slothla/operit-character-builder/tree/v0.1.5
+https://github.com/Slothla/operit-character-builder/tree/v0.1.6
 ```
 
-也可以用浏览器[下载 v0.1.5 ZIP](https://github.com/Slothla/operit-character-builder/archive/refs/tags/v0.1.5.zip)，在 Operit 里选 **ZIP 导入**，无需解压。下载链接只用于浏览器，别把它粘贴到 GitHub 导入框。
+也可以用浏览器[下载 v0.1.6 ZIP](https://github.com/Slothla/operit-character-builder/archive/refs/tags/v0.1.6.zip)，在 Operit 里选 **ZIP 导入**，无需解压。下载链接只用于浏览器，别把它粘贴到 GitHub 导入框。
 
 **从旧版更新**
 
 1. 先下载上面的 ZIP 作为备用。如果自己改过 Skill，请先备份整个 Skill 目录。
 2. Operit 一代遇到同名 Skill 会拒绝覆盖。在 Skill 管理页只移除旧的 `operit-character-builder`，再用上面的固定版本地址或本地 ZIP 导入。
-3. 打开 Skill 详情，展开 `SKILL.md`，确认有“新卡先聊，出卡前对一遍”这一节。新开对话，重新选择 `operit-character-builder`，试试上面的发小设定。预期先聊设定，等你确认再出卡。
+3. 打开 Skill 详情，展开 `SKILL.md`，确认有“单文件制卡，默认只在聊天里写”和“新卡先聊，出卡前对一遍”。新开对话，重新选择 `operit-character-builder`，试试上面的发小设定。预期先聊设定，等你确认再出卡。
 
 Operit 1.12.2 的 [GitHub 导入](https://github.com/AAswordman/Operit/blob/v1.12.2/app/src/main/java/com/ai/assistance/operit/data/skill/SkillRepository.kt#L94-L106) 会按仓库和分支或标签[复用 ZIP](https://github.com/AAswordman/Operit/blob/v1.12.2/app/src/main/java/com/ai/assistance/operit/util/SkillRepoZipPoolManager.kt#L77-L84)。只填仓库首页，可能重新装到缓存的旧版。固定版本不会自动跟随新版，以后更新时请回来复制新的版本地址。
 
 如果标题已正确但仍然跳过确认，请在[反馈问题](https://github.com/Slothla/operit-character-builder/issues)时附上 Operit 版本、模型名、导入方式和去掉私人信息的首轮对话。
+
+### 手机反复报读写失败怎么办
+
+Operit 一代加载 Skill 时会附上[完整正文和文件目录](https://github.com/AAswordman/Operit/blob/v1.12.2/app/src/main/java/com/ai/assistance/operit/data/skill/SkillManager.kt#L198-L224)，还会提示模型优先使用脚本和终端。0.1.6 已把出卡要用的方法、字段和转换规则放在入口里，普通制卡无需授予管理员权限。Skill 是文字指引，无法禁用宿主工具。
+
+如果模型还反复读写文件，先中止工具调用，检查版本后新开聊天。可以直接说“只用当前对话写，不调工具，按刚才确定的设定给我六项文字”。需要可导入的卡时，可以说“只在回复里给酒馆 V2 JSON，不操作文件或角色库”。没有附件功能时，把完整 JSON 另存成 UTF-8 的 .json 文件即可。
+
+**回退**　[下载旧版 0.1.5 ZIP](https://github.com/Slothla/operit-character-builder/archive/refs/tags/v0.1.5.zip)。按上面的同名更新步骤导入旧版即可。旧版会要求模型读取附带的参考资料。
 
 ## 先试两张样卡
 
@@ -68,7 +76,7 @@ Operit 1.12.2 的 [GitHub 导入](https://github.com/AAswordman/Operit/blob/v1.1
 <details>
 <summary>手动生成 JSON 与运行测试</summary>
 
-有 Python 3 时，可按[工作稿模板和字段说明](references/operit.md)准备 `draft.json`，在仓库根目录运行以下命令。脚本只在本地转换文件，不调用模型、不联网，也不覆盖已有文件。
+这一节供开发者使用。请先克隆源码仓库，安装 ZIP 不含脚本。有 Python 3 时，可按[工作稿模板和字段说明](references/operit.md)准备 `draft.json`，在仓库根目录运行以下命令。脚本只在本地转换文件，不调用模型、不联网，也不覆盖已有文件。
 
 ```sh
 python3 scripts/build_card.py draft.json card.json
