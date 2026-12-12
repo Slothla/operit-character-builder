@@ -38,6 +38,8 @@ Operit 一代加载 Skill 时会附上[完整正文和文件目录](https://gith
 
 如果模型还反复读写文件，先中止工具调用，检查版本后新开聊天。可以直接说“只用当前对话写，不调工具，按刚才确定的设定给我六项文字”。需要可导入的卡时，可以说“只在回复里给酒馆 V2 JSON，不操作文件或角色库”。没有附件功能时，把完整 JSON 另存成 UTF-8 的 .json 文件即可。
 
+如果确实要读取自己选的素材，先展开失败结果看完整文字。若出现 `Failed to read file: Current ROOT unavailable`，一代的[文件读取工具](https://github.com/AAswordman/Operit/blob/v1.12.2/app/src/main/java/com/ai/assistance/operit/core/tools/defaultTool/debugger/DebuggerFileSystemTools.kt#L595-L605)转述的是[当前执行方式不可用或未获授权](https://github.com/AAswordman/Operit/blob/v1.12.2/app/src/main/java/com/ai/assistance/operit/core/tools/system/AndroidShellExecutor.kt#L59-L107)。换写同一目录的路径通常没用。普通制卡直接粘贴素材即可，没必要开启 ROOT、安装额外工具或修改系统权限。只看到截断的报错时，仍需先核对完整文字。
+
 **回退**　[下载旧版 0.1.5 ZIP](https://github.com/Slothla/operit-character-builder/archive/refs/tags/v0.1.5.zip)。按上面的同名更新步骤导入旧版即可。旧版会要求模型读取附带的参考资料。
 
 ## 先试两张样卡
