@@ -1,0 +1,4 @@
+interface:
+  display_name: "Operit 角色卡创作"
+  short_description: "为 Operit 制作陪伴或剧情角色卡，改写旧卡，导出可导入的 JSON 文件"
+  default_prompt: "用 $operit-character-builder 帮我把这个人物做成可导入 Operit 的角色卡。"

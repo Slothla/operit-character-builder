@@ -1,0 +1,80 @@
+# Operit Character Builder · 角色卡创作
+
+在 [Operit](https://github.com/AAswordman/Operit) 里，用一句灵感做一张能随时聊天的陪伴卡，或者给同一个人换个故事，写一张剧情 RP 卡。
+
+[下载 Skill ZIP](https://github.com/Slothla/operit-character-builder/archive/refs/heads/main.zip) · [先试两张样卡](#先试两张样卡) · [反馈问题](https://github.com/Slothla/operit-character-builder/issues)
+
+> 帮我做个认识十年的发小。她嘴上很损，真碰到事又特别靠谱。别安排重逢，也不用写开场白，我想随时能找她说两句。
+
+光是“嘴损又靠谱”，还不太好猜她下一句会说什么。比如你说“不用管我”，她会把晚饭挂在你家门把手上再走，还是回一句“行，有事喊我”，真的等你来找她？
+
+这个 Skill 会帮你想清楚这些小事。你可以跟它一起琢磨，也可以说“你定，直接给我一版”。
+
+## 安装
+
+在 Operit 的 Skill 管理页选择一种方式导入。
+
+- **GitHub 导入**　粘贴仓库地址 `https://github.com/Slothla/operit-character-builder`。
+- **ZIP 导入**　[下载当前版本](https://github.com/Slothla/operit-character-builder/archive/refs/heads/main.zip)，选中 ZIP 文件即可，无需解压。
+
+回到聊天，选择 `operit-character-builder`，说说你想做的人物。普通制卡无需安装 Python。若提示同名 Skill 已存在，请先备份自己改过的文件，再从管理页处理旧版。
+
+## 先试两张样卡
+
+岑遥替人修复老录音。她有个习惯，找人帮忙听一段录音时，绝不先告诉对方自己听见了什么。她怕别人听了她的猜法，也跟着听岔。
+
+| 角色卡 | 你们从哪里开始 |
+| --- | --- |
+| [岑遥 · 陪伴](examples/CenYao-companion.json) | 你们是老朋友。问她今晚忙不忙，她得先问一句，“搬家还是吃夜宵？搬家我就忙。” |
+| [岑遥 · RP](examples/CenYao-rp.json) | 渡口停航十二年了。刚才的广播说，明早六点二十，头班船照常开。岑遥正要按回放，又停住了。 |
+
+点开样卡，用 GitHub 的 **Download raw file** 保存 JSON，在 Operit 原生角色库中按酒馆卡导入。只想试角色的话，不用安装制卡 Skill。
+
+## 还可以怎么用
+
+**换个故事，保留原来的人。**
+
+> 把刚才那个发小另存成一张 RP 卡。明天就要退租了，我们在清仓库时发现一把今天刚配的钥匙。她先发现，别替我写反应。原来的陪伴卡留着。
+
+**只改写得不对劲的地方。**
+
+> 这张卡聊几轮就开始给我列建议。帮我看看是哪句设定让她变成这样的。先给修改建议，别动原卡。
+
+**把做好的卡带走。**
+
+> 导出一份能导入 Operit 的酒馆 V2 JSON，文字和语音分别设置。先别存进角色库。
+
+每次默认只做一张。陪伴卡可以没有固定剧情和开场，RP 卡把人物、这局的处境和开场分开写。另存的两张卡各自修改，互不同步。
+
+## 保存和记忆
+
+- **保存到原生角色库**　当前对话提供角色编辑工具时，可以明确要求保存。在 Operit 一代可检查 `operit_editor` 是否可用。没有编辑工具时，可以生成带 Operit 扩展的酒馆 V2 JSON，也可以按字段复制。导入后聊天无需继续加载 Skill。
+- **记忆范围**　简介里的“建议跨对话”和“建议仅本局”是用途提示。Skill 不会修改全局设置。希望每局互不影响时，还要在应用里确认跨对话记忆的读取和写入都已关闭或隔离。另存一张卡也不能保证这一点。
+- **旧卡转换**　世界书、备用开场和其他平台的专用设定可能无法原样保留。请留好原卡。卡内的秘密可以控制什么时候在剧情中揭晓，拿到 JSON 的人仍然能读到原文。
+
+<details>
+<summary>手动生成 JSON 与运行测试</summary>
+
+有 Python 3 时，可按[工作稿模板和字段说明](references/operit.md)准备 `draft.json`，在仓库根目录运行以下命令。脚本只在本地转换文件，不调用模型、不联网，也不覆盖已有文件。
+
+```sh
+python3 scripts/build_card.py draft.json card.json
+```
+
+默认生成酒馆 V2 文件。`--format v1` 和 `--format v2` 分别生成两代角色创建接口的参数，仅供开发使用。
+
+克隆仓库后，可用 Python 标准库运行测试。
+
+```sh
+python3 -m unittest discover -s tests
+```
+
+目前已做字段转换和导入代码测试，两代客户端的真机体验还需要实测。反馈时请注明 Operit 版本和复现步骤，记得删去私人对话、密钥和未公开的人设。
+
+</details>
+
+## 相关项目与许可
+
+制卡方法改编自 sloth03 的 [Stable Character Builder（SCB）](https://github.com/Slothla/stable-character-builder)。想在浏览器里玩角色扮演或长期陪伴，也可以试试 [树懒物语 SlothTale](https://github.com/Slothla/slothtale)。
+
+本项目采用 [CC BY 4.0](LICENSE)，改编与分发时请保留署名并注明修改。
