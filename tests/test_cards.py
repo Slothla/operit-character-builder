@@ -141,6 +141,34 @@ class CardTests(unittest.TestCase):
         for needle in ["maxGain", "needs", "Tracker", "recording", "防爆冲", "节奏设置"]:
             self.assertNotIn(needle, card)
 
+    def test_native_counter_is_v2_without_plugin(self):
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        block, = re.findall(r"^<details>\n<summary>◇</summary>\n[^<>]+\n</details>$",
+                            skill, re.M)
+        card = json.loads((ROOT / "examples/TangLi-rp.json").read_bytes(),
+                          object_pairs_hook=unique)
+        data = card["data"]
+        self.assertEqual(card["spec"], "chara_card_v2")
+        self.assertEqual(set(data["extensions"]), {"operit"})
+        payload = data["extensions"]["operit"]["character_card"]
+        self.assertEqual(data["first_mes"], payload["openingStatement"])
+        self.assertTrue(data["system_prompt"].endswith(payload["otherContentChat"]))
+        self.assertEqual(payload["otherContentChat"], payload["otherContent"])
+        for text in [data["first_mes"], data["system_prompt"], payload["otherContentChat"]]:
+            self.assertTrue(text.endswith("\n\n" + block))
+            self.assertEqual(text.count("<details"), 1)
+            self.assertEqual(text.count("</details>"), 1)
+            for forbidden in ("slothstate", "<!--", "```", "ourdreamTracker"):
+                self.assertNotIn(forbidden, text)
+        for key in ["name", "description", "otherContentVoice", "characterSetting"]:
+            self.assertNotIn("<details", payload[key])
+
+    def test_untracked_and_external_examples_do_not_count_twice(self):
+        for name in ["CenYao-rp", "CenYao-companion", "LinRui-rp", "OCB-blank-assistant"]:
+            raw = (ROOT / "examples" / (name + ".json")).read_text(encoding="utf-8")
+            self.assertNotIn("<details", raw)
+            self.assertNotIn("slothstate", raw)
+
     def test_invalid_input(self):
         for changes in (dict(mode="unknown"), dict(mode="story", route="起点"),
                         dict(route="旧剧情"), dict(voice=[]), dict(stable="  "),
@@ -173,6 +201,7 @@ class CardTests(unittest.TestCase):
 
     def test_examples_round_trip(self):
         for mode, filename, marker in (
+                ("story", "TangLi-rp.json", "【RP｜建议仅本局】"),
                 ("story", "LinRui-rp.json", "【RP｜建议仅本局】"),
                 ("story", "CenYao-rp.json", "【RP｜建议仅本局】"),
                 ("companion", "CenYao-companion.json", "【陪伴｜建议跨对话】")):
