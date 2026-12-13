@@ -89,7 +89,8 @@ class CardTests(unittest.TestCase):
 
     def test_separate_07_template_and_radio(self):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-        template, = re.findall(r'`(\{"ourdreamTracker":1,.+?\})`', skill)
+        template, = [raw for raw in re.findall(r'`(\{"ourdreamTracker":1,.+?\})`', skill)
+                     if "slothStage" not in json.loads(raw)]
         demo = (ROOT / "examples/07_Radio.json").read_text(encoding="utf-8")
         card = (ROOT / "examples/LinRui-rp.json").read_text(encoding="utf-8")
         for raw in (template, demo):
@@ -112,13 +113,14 @@ class CardTests(unittest.TestCase):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         snippets = [json.loads(raw, object_pairs_hook=unique)
                     for raw in re.findall(r'`(\{".*?\})`', skill)]
-        template, = [x for x in snippets if "ourdreamTracker" in x]
+        template, = [x for x in snippets if "ourdreamTracker" in x and "slothStage" not in x]
         record, = template["fields"]
         points, = [x for x in snippets if x.get("key") == "points"]
         self.assertEqual(points["type"], "counter")
         self.assertEqual(points["initial"], 0)
         self.assertNotIn("rules", template)
-        simple, gated = [x for x in snippets if "rules" in x]
+        simple, gated, reminder = [x for x in snippets if "rules" in x]
+        self.assertEqual(reminder, {"rules": [{"key": "实际字段名"}]})
         self.assertEqual(simple, {"rules": [{"key": record["key"]}]})
         gain, gate = gated["rules"]
         self.assertEqual(gain, {"key": points["key"], "maxGain": 1})
@@ -140,6 +142,42 @@ class CardTests(unittest.TestCase):
         card = (examples / "LinRui-rp.json").read_text(encoding="utf-8")
         for needle in ["maxGain", "needs", "Tracker", "recording", "防爆冲", "节奏设置"]:
             self.assertNotIn(needle, card)
+
+    def test_stage_templates_select_only_current_text(self):
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        snippets = [json.loads(raw, object_pairs_hook=unique)
+                    for raw in re.findall(r'`(\{".*?\})`', skill)]
+        template, = [s for s in snippets if "ourdreamTracker" in s and "slothStage" not in s]
+        staged, = [s for s in snippets if "slothStage" in s]
+        self.assertEqual({k: v for k, v in staged.items() if k != "slothStage"}, template)
+        examples = ROOT / "examples"
+
+        def load(name):
+            return json.loads((examples / name).read_bytes(), object_pairs_hook=unique)
+
+        original = load("07_Radio.json")
+        demo = load("07_Radio-stage.json")
+        self.assertEqual({k: v for k, v in demo.items() if k != "slothStage"}, original)
+        policy = load("Radio-stage-pacing.json")
+        key = demo["fields"][0]["key"]
+        self.assertEqual(policy, {"rules": [{"key": key}], "omit": [key]})
+        card = (examples / "LinRui-rp.json").read_text(encoding="utf-8")
+        for doc in (staged, demo):
+            field, = doc["fields"]
+            lib = doc["slothStage"]
+            self.assertEqual(set(lib), {"version", "entries"})
+            self.assertEqual(lib["version"], 1)
+            entries = lib["entries"]
+            self.assertEqual(len({entry["id"] for entry in entries}), len(entries))
+            self.assertEqual(len(entries), len(field["options"]))
+            for entry in entries:
+                self.assertEqual(set(entry), {"id", "when", "text"})
+                self.assertTrue(entry["id"].strip() and entry["text"].strip())
+                self.assertNotIn(entry["text"], card)
+            for value in field["options"]:
+                condition = [{"key": field["key"], "eq": value}]
+                self.assertEqual(sum(e["when"] == condition for e in entries), 1)
+        self.assertNotIn("slothStage", card)
 
     def test_native_counter_is_v2_without_plugin(self):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
