@@ -87,6 +87,27 @@ class CardTests(unittest.TestCase):
         self.assertEqual(data["first_mes"], "开场")
         self.assertEqual(build(dict(story, greeting=""))["data"]["first_mes"], "")
 
+    def test_separate_07_template_and_radio(self):
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        template, = re.findall(r'`(\{"ourdreamTracker":1,.+?\})`', skill)
+        demo = (ROOT / "examples/07_Radio.json").read_text(encoding="utf-8")
+        card = (ROOT / "examples/LinRui-rp.json").read_text(encoding="utf-8")
+        for raw in (template, demo):
+            tracker = json.loads(raw, object_pairs_hook=unique)
+            self.assertEqual(tracker["ourdreamTracker"], 1)
+            self.assertIs(tracker["userEditable"], True)
+            field, = tracker["fields"]
+            self.assertEqual(field["type"], "enum")
+            self.assertEqual(field["initial"], field["options"][0])
+            self.assertEqual(field["evidence"], "user")
+            self.assertTrue(field["visible"])
+            self.assertTrue(field["guidance"])
+        self.assertEqual(len(field["options"]), 3)
+        self.assertIn(field["label"], card)
+        for text in [tracker["instructions"], field["guidance"], *field["options"][1:],
+                     "试音", "搭档", "外景", "ourdreamTracker", "slothstate"]:
+            self.assertNotIn(text, card)
+
     def test_invalid_input(self):
         for changes in (dict(mode="unknown"), dict(mode="story", route="起点"),
                         dict(route="旧剧情"), dict(voice=[]), dict(stable="  "),
@@ -118,10 +139,12 @@ class CardTests(unittest.TestCase):
         self.assertIn("头班船照常开", native["openingStatement"])
 
     def test_examples_round_trip(self):
-        for mode, suffix, marker in (("story", "rp", "【RP｜建议仅本局】"),
-                                     ("companion", "companion", "【陪伴｜建议跨对话】")):
-            with self.subTest(mode=mode):
-                path = ROOT / "examples" / ("CenYao-" + suffix + ".json")
+        for mode, filename, marker in (
+                ("story", "LinRui-rp.json", "【RP｜建议仅本局】"),
+                ("story", "CenYao-rp.json", "【RP｜建议仅本局】"),
+                ("companion", "CenYao-companion.json", "【陪伴｜建议跨对话】")):
+            with self.subTest(filename=filename):
+                path = ROOT / "examples" / filename
                 card = json.loads(path.read_bytes(), object_pairs_hook=unique)
                 data = card["data"]
                 ext = data["extensions"]["operit"]["character_card"]
