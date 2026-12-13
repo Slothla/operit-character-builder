@@ -108,6 +108,39 @@ class CardTests(unittest.TestCase):
                      "试音", "搭档", "外景", "ourdreamTracker", "slothstate"]:
             self.assertNotIn(text, card)
 
+    def test_pacing_examples_match_07_and_stay_separate(self):
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        snippets = [json.loads(raw, object_pairs_hook=unique)
+                    for raw in re.findall(r'`(\{".*?\})`', skill)]
+        template, = [x for x in snippets if "ourdreamTracker" in x]
+        record, = template["fields"]
+        points, = [x for x in snippets if x.get("key") == "points"]
+        self.assertEqual(points["type"], "counter")
+        self.assertEqual(points["initial"], 0)
+        self.assertNotIn("rules", template)
+        simple, gated = [x for x in snippets if "rules" in x]
+        self.assertEqual(simple, {"rules": [{"key": record["key"]}]})
+        gain, gate = gated["rules"]
+        self.assertEqual(gain, {"key": points["key"], "maxGain": 1})
+        self.assertEqual(gate["key"], record["key"])
+        need, = gate["needs"]
+        self.assertEqual(need["key"], points["key"])
+        self.assertIn(need["at"], record["options"][1:])
+        self.assertEqual(gated["omit"], [points["key"]])
+        self.assertNotIn(record["key"], gated["omit"])
+
+        examples = ROOT / "examples"
+        original = json.loads((examples / "07_Radio.json").read_bytes(), object_pairs_hook=unique)
+        pace = json.loads((examples / "Radio-pacing.json").read_bytes(), object_pairs_hook=unique)
+        field, = original["fields"]
+        self.assertEqual(pace, {"rules": [{"key": field["key"]}]})
+        self.assertNotIn("rules", original)
+        self.assertNotIn("omit", original)
+        self.assertEqual(len(set(field["options"])), len(field["options"]))
+        card = (examples / "LinRui-rp.json").read_text(encoding="utf-8")
+        for needle in ["maxGain", "needs", "Tracker", "recording", "防爆冲", "节奏设置"]:
+            self.assertNotIn(needle, card)
+
     def test_invalid_input(self):
         for changes in (dict(mode="unknown"), dict(mode="story", route="起点"),
                         dict(route="旧剧情"), dict(voice=[]), dict(stable="  "),
