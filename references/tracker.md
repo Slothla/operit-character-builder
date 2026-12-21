@@ -17,6 +17,7 @@
 - 正文后空一行。标签顶格，不加 open 或代码围栏。块内只写简短的纯文本结果，不包 HTML 注释。整份记录只出现一次，没变化也带全。玩家想查时可以点开各条消息里的 ◇。
 - 导出仍是酒馆 V2。开场同步写入 first_mes 和 Operit 的 openingStatement，更新规则同步写入 system_prompt 与 otherContentChat。不要把当前存档当成新卡的开局。改现有卡时保留原稿，不依靠隐藏来保密。
 - [Operit 1.12.2 的渲染器](https://github.com/AAswordman/Operit/blob/v1.12.2/app/src/main/java/com/ai/assistance/operit/ui/features/chat/components/part/DetailsTagRenderer.kt#L32-L71)用 summary 作为标题。[SlothTale 的安全 HTML 渲染器](https://github.com/Slothla/slothtale/blob/fca84b350d20bbca3adc19e8b28b2ec7787ba707/src/display/03101_safe_html_base.js)支持这两个标签。[消息解析](https://github.com/Slothla/slothtale/blob/fca84b350d20bbca3adc19e8b28b2ec7787ba707/src/content/02066_card_and_message_codec.js#L34-L66)会拆出 HTML 注释，因此折叠块内部用纯文本。
+- Operit 的 [Waifu 模式](https://github.com/AAswordman/Operit/blob/v1.12.2/app/src/main/java/com/ai/assistance/operit/util/WaifuMessageProcessor.kt)只保存拆开后的气泡，回复里的 details 块不会留下。带折叠记录的卡要关掉 Waifu 再玩。v1.12.2 之后的主线只保留已启用插件登记过的标签，例如装了 Simple RP Tracker 时的 slothstate。
 - 只有作者明确选用 Simple RP Tracker 查看器的内部快照时，换成各占一行的 `<slothstate>` 和 `</slothstate>`，不用 details 或 summary。长按相应回复查看。两种内部格式都是模型自管，展示方式不同。只读查看器不替模型结算。
 
 ## 先试这张卡能不能玩
